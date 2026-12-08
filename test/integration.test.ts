@@ -18,7 +18,7 @@ async function errorOf(promise: Promise<unknown>): Promise<FlatlyticsError> {
  * Runs against a real Flatlytics only when FLATLYTICS_API_URL and FLATLYTICS_API_KEY are set.
  * Every key-allowed endpoint the SDK wraps is called once. The site it creates is deleted at the end.
  */
-describe.skipIf(!apiUrl || !apiKey)("integration", () => {
+describe.skipIf(!apiUrl || !apiKey)("integration", { timeout: 60_000 }, () => {
   it("covers every key-allowed endpoint", async () => {
     const flat = new Flatlytics({ apiKey: apiKey!, baseUrl: apiUrl! });
     const who = await flat.whoami();
