@@ -10,7 +10,7 @@ No dependencies. Works on Node 18+, Bun, Deno and edge runtimes. It uses the bui
 npm install @inkress/flatlytics
 ```
 
-Create an API key in **Org settings → API keys**. A key belongs to one organisation. Keep it on your server.
+Create an API key in **Org settings → API keys**. A key belongs to one organisation and can do what its creator can, up to admin (plus deleting sites, if an owner created it). Keep it on your server.
 
 ```ts
 import Flatlytics from "@inkress/flatlytics";
@@ -50,7 +50,7 @@ One organisation, one site per customer.
 4. Poll `flat.sites.installStatus(site.id)`. `receivedRecently` turns true once events arrive. If events were turned away, `recentDrops` says why.
 5. For a page of cards, `flat.sites.summary()` gives visitors for the last 30 days, the 30 before, and a daily series for every site, in one or two calls.
 
-`flat.sites.delete(site.id)` removes the site and its data. It cannot be undone.
+`flat.sites.delete(site.id)` removes the site and its data. It cannot be undone. Deleting is owner-only, so it needs a key created by an owner of the organisation; an admin's key gets a `403`.
 
 ## Reading stats
 
