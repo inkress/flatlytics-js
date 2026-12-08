@@ -1,0 +1,38 @@
+{
+  "name": "@inkress/flatlytics",
+  "version": "0.1.0",
+  "description": "Flatlytics for JavaScript and TypeScript: create sites, read stats and send server-side events. No dependencies.",
+  "keywords": ["flatlytics", "analytics", "web-analytics", "privacy", "sdk", "server-events", "typescript"],
+  "license": "MIT",
+  "author": { "name": "Inkress", "url": "https://inkress.com" },
+  "homepage": "https://github.com/inkress/flatlytics-js#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/inkress/flatlytics-js.git" },
+  "bugs": { "url": "https://github.com/inkress/flatlytics-js/issues" },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "sideEffects": false,
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}
