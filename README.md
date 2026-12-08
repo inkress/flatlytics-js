@@ -13,7 +13,7 @@ npm install @inkress/flatlytics
 Create an API key in **Org settings → API keys**. A key belongs to one organisation. Keep it on your server.
 
 ```ts
-import { Flatlytics } from "@inkress/flatlytics";
+import Flatlytics from "@inkress/flatlytics";
 
 const flat = new Flatlytics({ apiKey: process.env.FLATLYTICS_API_KEY! });
 
@@ -27,6 +27,15 @@ const status = await flat.sites.installStatus(site.id);
 // 3. Read the numbers
 const overview = await flat.stats.overview(site.id, { period: "30d" });
 console.log(overview.visitors.value, overview.visitors.changeRatio);
+```
+
+Every way of loading it works, with types:
+
+```js
+import Flatlytics from "@inkress/flatlytics";
+import { Flatlytics } from "@inkress/flatlytics";
+const Flatlytics = require("@inkress/flatlytics");
+const { Flatlytics } = require("@inkress/flatlytics");
 ```
 
 You never pass an organisation id. The client asks Flatlytics which organisation the key belongs to, once, and remembers it.
